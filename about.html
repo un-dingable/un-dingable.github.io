@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project overview · GEN220</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .project-lead { font-size: 1.2rem; max-width: 66ch; }
+    .project-figure { margin: 2rem 0; }
+    .project-figure img { display: block; width: 100%; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell head-content">
+      <a class="site-name" href="index.html">Yihao Chen <span>GEN220</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">Project</a>
+        <a href="data.html">Data</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell content" id="main">
+    <h1>Comparing primary tumors and mCRPC</h1>
+    <p class="project-lead">Which genes and pathways differ between primary prostate tumors and metastatic castration-resistant prostate cancer? I compared 757 annotated biopsies from the <a href="https://zenodo.org/records/5546618">Prostate Cancer Transcriptome Atlas</a>.</p>
+
+    <h2>Analysis workflow</h2>
+    <ol>
+      <li>Match expression columns to their sample annotations and retain one eligible biopsy per patient within a study.</li>
+      <li>Use principal component analysis to explore overall expression patterns across samples.</li>
+      <li>Use limma to compare gene expression and test whether sets of related genes cluster toward either end of the ranked results.</li>
+      <li>Repeat the analysis seven times, omitting a different source study each time.</li>
+    </ol>
+
+    <figure class="project-figure">
+      <img src="images/pcta-volcano.png" width="1800" height="1200" alt="Volcano plot of expression differences between mCRPC and primary tumors. Positive effects indicate higher expression in mCRPC. Colored points stay significant and keep the same direction across all study omissions.">
+      <figcaption>The horizontal axis shows the difference in mean expression on the variance-stabilized scale. The vertical axis shows the adjusted p-value on a negative log scale.</figcaption>
+    </figure>
+
+    <h2>What the comparison showed</h2>
+    <p>Cell-cycle gene sets, including E2F targets and the G2/M checkpoint, were enriched toward mCRPC. The androgen response gene set was enriched toward primary tumors. Those directions held after each study omission.</p>
+    <p>Each source study contributed to only one disease group, so the design cannot estimate disease group and study effects separately. The results describe associations in these cohorts.</p>
+    <p><a href="data.html">View the study counts and sensitivity results</a></p>
+  </main>
+  <footer class="shell site-footer">Yihao Chen · GEN220 course project</footer>
+</body>
+</html>

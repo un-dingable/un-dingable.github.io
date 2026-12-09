@@ -1,0 +1,6 @@
+title: Yihao Chen
+description: GEN220 course website and prostate cancer expression project
+theme: minima
+markdown: kramdown
+exclude:
+  - make_table.py
